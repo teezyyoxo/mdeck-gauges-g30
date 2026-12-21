@@ -17,7 +17,10 @@
 #include <string.h>
 #include <unistd.h>
 using namespace mdeck;
-static const char* kVersion="0.8.16";
+#ifndef TG_VERSION
+#define TG_VERSION "development"
+#endif
+static const char* kVersion=TG_VERSION;
 static State g_state; static pthread_mutex_t g_mu=PTHREAD_MUTEX_INITIALIZER;
 static volatile bool g_run=true;
 static volatile int g_page=0;  // main writes, diag poll thread reads
@@ -365,7 +368,7 @@ static void* poll_thread(void*){
   nbt::app::log_info("mdeck-gauges diag %s (page-aware)",
     diag_ok?"ready":"unavailable");
   uint8_t buf[64]; size_t n=0;
-  DmeDetector det; uint64_t last_probe[2]={0,0};
+  RetryDelay retries[2]; DmeDetector det; uint64_t last_probe[2]={0,0};
   uint8_t baro_buf[2][2]={{0,0},{0,0}}; size_t baro_n[2]={0,0};
   int level[2]={2,2}; int reject_streak[2]={0,0};
   int timeout_streak[2]={0,0}; uint64_t level_changed[2]={0,0};
@@ -381,6 +384,9 @@ static void* poll_thread(void*){
         if(g_dme_mode==kDmeSingle&&b==1){ skip_bank[b]=true; continue; }
         if(det.presence[b]==kDmeAbsent&&g_dme_mode!=kDmeTwin&&
            t-last_probe[b]<5000){ skip_bank[b]=true; continue; }
+        if(!g_run || !retries[b].ready(nbt::app::monotonic_ms())) {
+          skip_bank[b]=true; continue;
+        }
         last_probe[b]=t; probed[b]=true;
         if(level[b]>0){
           PageDid items[4];
@@ -422,6 +428,7 @@ static void* poll_thread(void*){
                                bank_ecu(b)); } }
       }
       for(int b=0;b<2;b++) if(probed[b]){
+        retries[b].result(res[b], nbt::app::monotonic_ms());
         bool other=probed[1-b]&&res[1-b]>0;
         if(det.feed(b,res[b],other))
           nbt::app::log_info("dme %02x presence=%s (mode=%s)",

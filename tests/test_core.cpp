@@ -5,6 +5,16 @@ using namespace mdeck; static int fails=0,total=0;
 #define CK(x) do{total++; if(!(x)){fails++; printf("FAIL %d %s\n",__LINE__,#x);}}while(0)
 static bool near(float a,float b){ return fabsf(a-b)<0.02f; }
 int main(){
+  RetryDelay delays[2];
+  delays[0].result(-1,100); delays[0].result(0,200);
+  CK(delays[0].ready(200));
+  delays[0].result(-1,300);
+  CK(!delays[0].ready(2299)&&delays[1].ready(301));
+  CK(delays[0].ready(2300));
+  for(unsigned i=1;i<=12;++i) delays[0].result(-1,i*20000);
+  CK(!delays[0].ready(255999)&&delays[0].ready(256000));
+  delays[0].result(1,256000);
+  CK(delays[0].misses==0&&delays[0].ready(256000));
   uint8_t boost[]={0x64,0x00}, baro[]={0x58,0x00};
   Reading r=dec_boost_psi(boost,2,baro,2,1); CK(r.valid&&near(r.value,112*0.1450377f));
   uint8_t sent[]={0xFF,0xFF}; CK(!dec_boost_psi(sent,2,baro,2,1).valid);

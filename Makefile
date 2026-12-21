@@ -34,9 +34,10 @@ sim: build/sim
 	ls -l screenshots
 icon:
 	python3 tools/make_icon.py
-build/obj/%.o: src/%.cpp src/*.hpp
+FORK_VERSION := $(strip $(shell cat VERSION))
+build/obj/%.o: src/%.cpp src/*.hpp VERSION
 	mkdir -p build/obj
-	$(NBT_QNX_CXX) $(NBT_QNX_CXXFLAGS) $(NBT_QNX_SDK_INC) $(NBT_SDK_INC) -O2 -std=c++11 -Isrc -Iglinc -c $< -o $@
+	$(NBT_QNX_CXX) $(NBT_QNX_CXXFLAGS) $(NBT_QNX_SDK_INC) $(NBT_SDK_INC) -O2 -std=c++11 -Isrc -Iglinc -DTG_VERSION='"$(FORK_VERSION)"' -c $< -o $@
 # libnbt-frontend (SaveWriter) + libnbt-sdk + mixer: this app uses neither the UI kit nor the GLES2
 # shim. glinc/ carries a minimal gl2.h, so the SDK libraries are built
 # with that include path instead of the Khronos registry submodules.

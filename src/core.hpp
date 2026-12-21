@@ -66,7 +66,6 @@ inline Reading dec_rpm_4000(const uint8_t*p,size_t n,uint64_t t){ // 4000 rpm@6 
 //   engine.temperature   {"temperature":{"engine":%d,"oil":%d}}
 //   driving.speedActual  {"speedActual":%hu}  (km/h, confirmed by Moe 2026-12-17)
 //   driving.gear         {"gear":%d}  1=N 2=R 3=P 5..12 = gear 1..8
-//   driving.mode         {"mode":%d}  (raw logged, not interpreted)
 // iDrive passes the field's highest number when a value is unavailable
 // (65535 rpm/speed, 255 temperature): sentinel/range rejected -> invalid
 // -> "--", never clamped. Twin DME diag stays primary; car-data RPM is
@@ -235,6 +234,19 @@ struct BankState { Reading ch[10]; Reading rpm; };
 enum DmePresence { kDmeUnknown=0, kDmePresent=1, kDmeAbsent=2 };
 enum DmeMode { kDmeAuto=0, kDmeTwin=1, kDmeSingle=2 };
 static const int kDmeAbsentMisses=4;
+// Pace each silent bank independently. Silence cannot establish bank count.
+struct RetryDelay {
+  unsigned misses;
+  uint64_t until;
+  RetryDelay():misses(0),until(0){}
+  bool ready(uint64_t now) const { return now>=until; }
+  void result(int reply,uint64_t now) {
+    if(reply>0) { misses=0; until=0; return; }
+    if(misses<6) ++misses;
+    // Allow existing batch-size negotiation to run before slowing down.
+    if(misses>=3) until=now+(2000u<<(misses-3));
+  }
+};
 struct DmeDetector {
   int presence[2]; int miss[2];
   DmeDetector(){ presence[0]=presence[1]=kDmeUnknown; miss[0]=miss[1]=0; }

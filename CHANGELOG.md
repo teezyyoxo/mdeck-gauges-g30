@@ -5,7 +5,14 @@ This fork tracks its own [VERSION](VERSION). The development packages use [`tg-m
 
 ## 0.1.2 · December 22, 2026
 
-- Center footer instructions and move page dots to the left.
+- Centered the page menu hint and moved the three page dots to the lower left.
+- Moved the touch targets with the dots. Each dot selects its matching page, including [temperatures and pressure](screenshots/gauges-sim-page2.png) and [fuel and voltage](screenshots/gauges-sim-page3.png).
+
+![Single-bank engine page with centered page menu hint](screenshots/gauges-single-dme.png)
+
+[View all screenshots](README.md#screenshots) · Developer preview 0.1.2 · Sequence 1002
+
+Desktop simulation. In-car testing is pending.
 
 ## 0.1.1 · December 22, 2026
 

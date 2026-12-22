@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="#on-the-dials">On the dials</a> &nbsp;·&nbsp;
+  <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
   <a href="#build">Build</a> &nbsp;·&nbsp;
   <a href="#roadmap">Roadmap</a> &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a>
@@ -24,19 +25,33 @@
 
 ## On the dials
 
-<p align="center">
-  <img src="screenshots/gauges-sim-page1.png" alt="Engine page" width="49%" />
-  <img src="screenshots/gauges-sim-page3.png" alt="Fuel page" width="49%" />
-  <br /><sub>Upstream simulator previews</sub>
-</p>
-
 | Page | Left | Center | Right |
 | --- | --- | --- | --- |
 | **Engine** | Boost | Oil temperature | Coolant |
 | **Temperatures & pressure** | Intake temperature | Oil pressure | Transmission temperature |
 | **Fuel** | Lambda | Rail pressure | Voltage |
 
-Turn the wheel or swipe to change pages. **OPTIONS** holds peak values, thresholds and units. The Canada preset combines psi with Celsius and km/h. Choose Imperial for psi, Fahrenheit and mph.
+Turn the wheel, swipe or tap one of the three dots at the lower left to change pages. **OPTIONS** holds peak values, thresholds and units. The Canada preset combines psi with Celsius and km/h. Choose Imperial for psi, Fahrenheit and mph.
+
+## Screenshots
+
+These 0.1.2 simulator screens show both engine layouts and all three pages. The active dot at the lower left marks the current page. Tap a dot to jump to another page.
+
+**Engine · single DME**
+
+![Single-bank engine page with centered page menu hint](screenshots/gauges-single-dme.png)
+
+**Engine · two banks**
+
+![Two-bank engine readings with the first dot selected](screenshots/gauges-sim-page1.png)
+
+**Temperatures and pressure**
+
+![Intake temperature, oil pressure and transmission temperature](screenshots/gauges-sim-page2.png)
+
+**Fuel and voltage**
+
+![Lambda, rail pressure and battery voltage with the third dot selected](screenshots/gauges-sim-page3.png)
 
 ## When a bank goes quiet
 
@@ -48,7 +63,7 @@ Pressure scaling needs verification against a reference instrument on each engin
 
 ## Updating a Dev install
 
-Sign sequence 1001 with the same developer key used for the previous Dev installation. During an update, the app now holds its lease and sends heartbeats until Manager ends the check. This check opens no display and requests no vehicle data. Normal launches and permissions are unchanged.
+For 0.1.2, sign sequence **1002** with the same developer key you used for the previous Dev installation. During an update, the app holds its lease and sends heartbeats until Manager ends the check. This check opens no display and requests no vehicle data. Normal launches and permissions are unchanged.
 
 Run `python3 tests/check_update.py PATH_TO_HOST_BINARY` on Linux to check the lease, heartbeats and shutdown with the desktop app. Use a build of `src/main.cpp` linked to the pinned host SDK.
 

@@ -319,7 +319,7 @@ inline int menu_row_at(int x,int y){
 // Page dots in the footer: tap one to jump straight to that page.
 // Centres must match footer_gauges() in app_render.hpp.
 inline int page_dot_cx(int page,int pages){
-  return 720+(int)((page-(pages-1)/2.0f)*56); }
+  return 128+(int)((page-(pages-1)/2.0f)*56); }
 inline int page_dot_at(int x,int y,int pages){
   if(y<492) return -1;
   for(int i=0;i<pages;i++){

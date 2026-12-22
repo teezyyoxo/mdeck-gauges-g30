@@ -214,6 +214,8 @@ int main(){
     CK(rect_hit(kOptionsHit,1300,515)&&!rect_hit(kOptionsHit,1100,515));
     CK(page_dot_at(page_dot_cx(2,3),520,3)==2);
     CK(page_dot_at(720,270,3)==-1);
+    CK(page_dot_at(128,520,3)==1);
+    CK(page_dot_at(720,520,3)==-1);
     CK(menu_row_at(720,kMenuY0)==0&&
        menu_row_at(720,menu_row_rect(kMenuRows-1).y)==kMenuRows-1);
     CK(menu_row_at(720,kMenuY0+kMenuRowH+2)==0);  // gap belongs to row above

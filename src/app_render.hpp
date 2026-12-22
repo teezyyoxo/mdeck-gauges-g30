@@ -197,7 +197,7 @@ inline void footer_gauges(FB&f,const Settings&set,int page,
     if(focus_sel==i) ring(f,cx,523.5f,13,3,kIceLite,0.98f);
     if(i==pos) rrect(f,cx-14,520,28,7,3.5f,kIceLite);
     else disc(f,cx,523.5f,3.6f,kFaint,0.55f); }
-  text(f,38,512,focus_sel>=0?"ROTATE SELECT  PUSH GO  TILT DOWN BACK"
+  text_c(f,FB::W/2,515,focus_sel>=0?"ROTATE SELECT  PUSH GO  TILT DOWN BACK"
                             :"TILT UP: PAGE MENU",15,kFaint,2);
   bool pressed=press_x>=0&&rect_hit(kOptionsHit,press_x,press_y);
   if(focus_sel==3) rrect(f,kOptionsBtn.x-4,kOptionsBtn.y-4,

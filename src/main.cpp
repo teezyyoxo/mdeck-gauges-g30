@@ -493,8 +493,17 @@ int main(int argc,char**argv){
   nbt::app::log_info("mdeck-gauges %s bridge 1.20",kVersion);
   nbt::app::Lifecycle lc; if(int rc=lc.init(argc,argv)) return rc;
   nbt::app::log_install_crash_handlers();
-  if(lc.is_check_mode()){  // health check: exit 0, no window/GL/diag
-    lc.send_ready(); lc.close_fds(); return 0; }
+  if (lc.is_check_mode()) {
+    // Manager verifies a live lease and heartbeats until it stops this check.
+    // Keep check mode free of display, diagnostic and vehicle I/O.
+    if (!lc.send_ready()) return 1;
+    while (!lc.stopping()) {
+      lc.tick(nbt::app::monotonic_ms(), NULL, NULL);
+      usleep(50000);
+    }
+    lc.close_fds();
+    return 0;
+  }
   { const char*dd=lc.data_dir();
     if(dd&&dd[0]){ snprintf(g_set_path,sizeof g_set_path,"%s/gauges-settings.txt",dd);
       snprintf(g_live_path,sizeof g_live_path,"%s/gauges-live-settings.txt",dd); }

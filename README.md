@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="docs/status.svg" alt="Preview 0.1.0 · NBT Evo · Bridge 1.20 · MPL-2.0" width="491" /></a>
+  <a href="CHANGELOG.md"><img src="docs/status.svg" alt="Preview 0.1.1 · NBT Evo · Bridge 1.20 · MPL-2.0" width="491" /></a>
 </p>
 
 <p align="center">
@@ -45,6 +45,12 @@ Turn the wheel or swipe to change pages. **OPTIONS** holds peak values, threshol
 After three unsuccessful polls, that bank waits 2, 4, 8 and then 16 seconds between retries. A response restores normal polling for that bank. The header can still receive gear, speed and RPM through iDrive. A missing diagnostic value stays unavailable.
 
 Pressure scaling needs verification against a reference instrument on each engine family. The app only reads vehicle data.
+
+## Updating a Dev install
+
+Sign sequence 1001 with the same developer key used for the previous Dev installation. During an update, the app now holds its lease and sends heartbeats until Manager ends the check. This check opens no display and requests no vehicle data. Normal launches and permissions are unchanged.
+
+Run `python3 tests/check_update.py PATH_TO_HOST_BINARY` on Linux to check the lease, heartbeats and shutdown with the desktop app. Use a build of `src/main.cpp` linked to the pinned host SDK.
 
 ## Build
 
